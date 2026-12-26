@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Network Security</title>
+<style>
+
+.dashboard {
+        max-width: 900px;
+        margin: 35px auto;
+        padding: 25px;
+        background: #1b2b49;
+        border-radius: 15px;
+        border: 1px solid #344968;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .card {
+        background: #263a5c;
+        padding: 20px 10px;
+        border-radius: 12px;
+        border: 1px solid #405778;
+    }
+
+    .card h3 {
+        color: #8bbcff;
+        font-size: 16px;
+    }
+
+    .card strong {
+        color: #55d6be;
+        font-size: 20px;
+    }
+
+    @media (max-width: 600px) {
+        .cards {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #101c35;
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        color: #55d6be;
+        font-size: 32px;
+        margin-top: 50px;
+    }
+
+    h2 {
+        color: #8bbcff;
+        font-size: 23px;
+    }
+
+    p {
+        color: #d1dced;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+</style>
+</head>
+
+
+<body>
+
+    <h1>UNIVERSITY NETWORK SECURITY</h1>
+
+    <h2>Network Access Control System</h2>
+
+    <p>
+        Welcome to the University Network Security Simulator.
+    </p>
+
+    <p>
+        This system checks connection requests using ACL rules.
+    </p>
+<div class="dashboard">
+
+    <h2>Network Monitoring Dashboard</h2>
+
+    <p>University Network Security Center</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Network Status</h3>
+            <strong>ONLINE</strong>
+        </div>
+
+        <div class="card">
+            <h3>Connected Devices</h3>
+            <strong>120</strong>
+        </div>
+
+        <div class="card">
+            <h3>Security Status</h3>
+            <strong>ACTIVE</strong>
+        </div>
+
+    </div>
+
+</div>
+<section class="dashboard">
+
+    <h2>ACL Connection Test</h2>
+
+    <p>Enter the connection information provided on your paper.</p>
+
+    <label>1. Source IP Address</label>
+    <br>
+    <input type="text" id="source"
+    placeholder="Example: 192.168.1.10">
+
+    <br><br>
+
+    <label>2. Destination</label>
+    <br>
+    <select id="destination">
+        <option value="">Choose destination</option>
+        <option value="student">Student Portal</option>
+        <option value="library">Library Server</option>
+        <option value="admin">Administration Server</option>
+    </select>
+
+    <br><br>
+
+    <label>3. Protocol / Port</label>
+    <br>
+    <select id="port">
+        <option value="">Choose protocol</option>
+        <option value="https">HTTPS / 443</option>
+        <option value="http">HTTP / 80</option>
+        <option value="ssh">SSH / 22</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="checkAccess()">
+        CHECK ACCESS
+    </button>
+
+    <h2 id="result"></h2>
+    <p id="reason"></p>
+
+</section>
+<script>
+function checkAccess() {
+
+    let A = document.getElementById("source").value.trim();
+    let B = document.getElementById("destination").value;
+    let C = document.getElementById("port").value;
+
+    let result = document.getElementById("result");
+    let reason = document.getElementById("reason");
+
+    if (A === "" || B === "" || C === "") {
+        result.innerHTML = "INSUFFICIENT INFORMATION";
+        result.style.color = "#ffcc66";
+        reason.innerHTML = "Please complete all fields.";
+        return;
+    }
+
+    // ACL Permit Rules
+    let rules = [
+        {
+            source: "192.168.1.10",
+            destination: "student",
+            port: "https"
+        },
+        {
+            source: "192.168.1.20",
+            destination: "library",
+            port: "https"
+        }
+    ];
+
+    // Check each rule
+    let rule1 = rules[0];
+    let rule2 = rules[1];
+
+    let source1 = A === rule1.source;
+    let destination1 = B === rule1.destination;
+    let port1 = C === rule1.port;
+
+    let source2 = A === rule2.source;
+    let destination2 = B === rule2.destination;
+    let port2 = C === rule2.port;
+
+    slet permitted =
+        (source1 && destination1 && port1) ||
+        (source2 && destination2 && port2);
+
+    if (permitted) {
+
+        result.innerHTML = "ACCESS PERMITTED";
+        result.style.color = "#55d6be";
+
+        reason.innerHTML =
+            "ACL Rule Matched Successfully.<br>" +
+            "Source IP: MATCH (1)<br>" +
+            "Destination: MATCH (1)<br>" +
+            "Protocol / Port: MATCH (1)<br>" +
+            "AND Result: 1 AND 1 AND 1 = 1";
+
+    } else {
+
+        result.innerHTML = "ACCESS DENIED";
+        result.style.color = "#ff6b6b";
+
+        reason.innerHTML =
+            "No ACL Permit Rule Matches.<br><br>" +
+
+            "Rule 1 - Student Portal:<br>" +
+            "Source IP: " + (source1 ? "MATCH (1)" : "NO MATCH (0)") + "<br>" +
+            "Destination: " + (destination1 ? "MATCH (1)" : "NO MATCH (0)") + "<br>" +
+            "Protocol: " + (port1 ? "MATCH (1)" : "NO MATCH (0)") + "<br><br>" +
+
+            "Rule 2 - Library Server:<br>" +
+            "Source IP: " + (source2 ? "MATCH (1)" : "NO MATCH (0)") + "<br>" +
+            "Destination: " + (destination2 ? "MATCH (1)" : "NO MATCH (0)") + "<br>" +
+            "Protocol: " + (port2 ? "MATCH (1)" : "NO MATCH (0)") + "<br><br>" +
+
+            "At least one required condition failed.";
+
+    }
+}
+</script>
+</body>
+</html>
